@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Réservation - Plante Sahara</title>
+<style>
+body {
+    font-family: Arial;
+    background: #f5f5f5;
+    padding: 20px;
+}
+.container {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 500px;
+    margin: auto;
+}
+h2 {
+    text-align: center;
+}
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+button {
+    background: #25D366;
+    color: white;
+    padding: 12px;
+    border: none;
+    width: 100%;
+    border-radius: 5px;
+    font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>🌵 Réservez votre expérience</h2>
+
+<input type="text" id="name" placeholder="Nom complet">
+<input type="text" id="phone" placeholder="WhatsApp">
+
+<select id="tour">
+<option value="">Choisir une excursion</option>
+<option>Excursion désert 4x4</option>
+<option>Balade à dos de chameau</option>
+<option>Nuit au désert</option>
+<option>Matmata & Oasis</option>
+</select>
+
+<input type="date" id="date">
+
+<input type="number" id="adults" placeholder="Nombre adultes">
+<input type="number" id="children" placeholder="Nombre enfants">
+
+<textarea id="message" placeholder="Message..."></textarea>
+
+<button onclick="sendWhatsApp()">📲 Réserver via WhatsApp</button>
+</div>
+
+<script>
+function sendWhatsApp() {
+    var name = document.getElementById("name").value;
+    var phone = document.getElementById("phone").value;
+    var tour = document.getElementById("tour").value;
+    var date = document.getElementById("date").value;
+    var adults = document.getElementById("adults").value;
+    var children = document.getElementById("children").value;
+    var message = document.getElementById("message").value;
+
+    var text = "Nouvelle réservation:%0A"
+        + "Nom: " + name + "%0A"
+        + "WhatsApp: " + phone + "%0A"
+        + "Excursion: " + tour + "%0A"
+        + "Date: " + date + "%0A"
+        + "Adultes: " + adults + "%0A"
+        + "Enfants: " + children + "%0A"
+        + "Message: " + message;
+
+    window.open("https://wa.me/21640224020?text=" + text, "_blank");
+}
+</script>
+
+</body>
+</html>
